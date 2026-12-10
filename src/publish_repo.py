@@ -100,25 +100,54 @@ def main() -> None:
 
 
 def send_confirmation_email(repo_name: str, repo_url: str) -> None:
+    resend_key = os.environ.get("RESEND_API_KEY", "").strip()
     gmail_user = os.environ.get("GMAIL_USER", "").strip()
     gmail_app_password = os.environ.get("GMAIL_APP_PASSWORD", "").replace(" ", "").strip()
     recipient = os.environ.get("APPROVAL_RECIPIENT", gmail_user).strip()
-    if not (gmail_user and gmail_app_password and recipient):
+    if not recipient:
         return
 
-    msg = MIMEText(
+    subject = f"[Published] {repo_name} is live on GitHub"
+    body = (
         f"Your daily SOC/NOC repository is now live and public!\n\n"
         f"Repository: {repo_name}\n"
         f"URL: {repo_url}\n"
     )
-    msg["Subject"] = f"[Published] {repo_name} is live on GitHub"
-    msg["From"] = gmail_user
-    msg["To"] = recipient
 
-    with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:
-        server.login(gmail_user, gmail_app_password)
-        server.sendmail(gmail_user, [recipient], msg.as_string())
-    print(f"Confirmation email sent to {recipient}")
+    try:
+        if resend_key:
+            resp = requests.post(
+                "https://api.resend.com/emails",
+                headers={
+                    "Authorization": f"Bearer {resend_key}",
+                    "Content-Type": "application/json",
+                },
+                json={
+                    "from": "Daily SOC/NOC <onboarding@resend.dev>",
+                    "to": [recipient],
+                    "subject": subject,
+                    "text": body,
+                },
+                timeout=30,
+            )
+            resp.raise_for_status()
+            print(f"Confirmation email sent via Resend to {recipient}")
+            return
+
+        if not (gmail_user and gmail_app_password):
+            return
+
+        msg = MIMEText(body)
+        msg["Subject"] = subject
+        msg["From"] = gmail_user
+        msg["To"] = recipient
+
+        with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:
+            server.login(gmail_user, gmail_app_password)
+            server.sendmail(gmail_user, [recipient], msg.as_string())
+        print(f"Confirmation email sent to {recipient}")
+    except Exception as exc:
+        print(f"Warning: could not send confirmation email: {exc}")
 
 
 if __name__ == "__main__":
