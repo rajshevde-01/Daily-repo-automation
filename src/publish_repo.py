@@ -101,7 +101,7 @@ def main() -> None:
 
 def send_confirmation_email(repo_name: str, repo_url: str) -> None:
     gmail_user = os.environ.get("GMAIL_USER", "").strip()
-    gmail_app_password = os.environ.get("GMAIL_APP_PASSWORD", "").strip()
+    gmail_app_password = os.environ.get("GMAIL_APP_PASSWORD", "").replace(" ", "").strip()
     recipient = os.environ.get("APPROVAL_RECIPIENT", gmail_user).strip()
     if not (gmail_user and gmail_app_password and recipient):
         return
@@ -115,8 +115,7 @@ def send_confirmation_email(repo_name: str, repo_url: str) -> None:
     msg["From"] = gmail_user
     msg["To"] = recipient
 
-    with smtplib.SMTP("smtp.gmail.com", 587) as server:
-        server.starttls()
+    with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:
         server.login(gmail_user, gmail_app_password)
         server.sendmail(gmail_user, [recipient], msg.as_string())
     print(f"Confirmation email sent to {recipient}")

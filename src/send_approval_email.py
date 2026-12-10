@@ -111,7 +111,7 @@ def main() -> None:
     repo_name = tool_data["repo_name"]
 
     gmail_user = os.environ["GMAIL_USER"].strip()
-    gmail_app_password = os.environ["GMAIL_APP_PASSWORD"].strip()
+    gmail_app_password = os.environ["GMAIL_APP_PASSWORD"].replace(" ", "").strip()
     recipient = os.environ.get("APPROVAL_RECIPIENT", gmail_user).strip()
     webhook_url = os.environ["WEBHOOK_URL"].rstrip("/")
     approval_secret = os.environ["APPROVAL_SECRET"].strip()
@@ -143,8 +143,7 @@ def main() -> None:
     msg.attach(MIMEText(plain_text, "plain"))
     msg.attach(MIMEText(html_body, "html"))
 
-    with smtplib.SMTP("smtp.gmail.com", 587) as server:
-        server.starttls()
+    with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:
         server.login(gmail_user, gmail_app_password)
         server.sendmail(gmail_user, [recipient], msg.as_string())
 
