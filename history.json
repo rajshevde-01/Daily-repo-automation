@@ -34,5 +34,11 @@
     "repo_name": "cert-sentinel-triage-",
     "title": "CertSentinel: TLS Chain & Cipher Auditor",
     "category": "SOC"
+  },
+  {
+    "date": "",
+    "repo_name": "sysproc-net-mapper-",
+    "title": "SysProc NetMapper",
+    "category": "SOC"
   }
 ]
