@@ -52,5 +52,11 @@
     "repo_name": "lfa-log-sifter-",
     "title": "LFA Log Sifter: Anomaly Detection via Rarity",
     "category": "SOC"
+  },
+  {
+    "date": "",
+    "repo_name": "beacon-hunter-",
+    "title": "BeaconHunter: C2 Heartbeat & Periodic Traffic Analyzer",
+    "category": "SOC"
   }
 ]
