@@ -86,6 +86,20 @@ def main() -> None:
     description = tool_data.get("description", "Daily SOC/NOC Tool")
     files = tool_data.get("files", {})
 
+    # Ensure every published repo has CI, .gitignore, and MIT LICENSE
+    files.setdefault(
+        ".gitignore",
+        "__pycache__/\n*.py[cod]\n.env\n.venv/\nvenv/\n.pytest_cache/\n",
+    )
+    files.setdefault(
+        ".github/workflows/ci.yml",
+        "name: CI\non: [push, pull_request]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-python@v5\n        with:\n          python-version: '3.11'\n      - run: pip install pytest && if [ -f requirements.txt ]; then pip install -r requirements.txt; fi\n      - run: PYTHONPATH=. pytest\n",
+    )
+    files.setdefault(
+        "LICENSE",
+        f"MIT License\n\nCopyright (c) {datetime.now(timezone.utc).year}\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction.\n",
+    )
+
     gh_token = os.environ["GH_PAT"].strip()
     repo_info = create_public_repo(gh_token, repo_name, description)
     owner = repo_info["owner"]["login"]
