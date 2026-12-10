@@ -47,10 +47,12 @@ def list_available_gemini_models(api_key: str) -> list[str]:
     resp = requests.get(url, timeout=30)
     resp.raise_for_status()
     models = resp.json().get("models", [])
+    excluded = ("-image", "-tts", "-audio", "embedding", "aqa", "imagen", "veo")
     supported = [
         m["name"].removeprefix("models/")
         for m in models
         if "generateContent" in m.get("supportedGenerationMethods", [])
+        and not any(x in m["name"].lower() for x in excluded)
     ]
     # Prefer flash models first, then any other supported model
     supported.sort(key=lambda name: (0 if "flash" in name else 1, name))
@@ -88,7 +90,7 @@ def call_gemini(api_key: str, date_str: str, past_titles: list[str]) -> dict:
             f"{model}:generateContent?key={api_key}"
         )
         resp = requests.post(url, json=payload, timeout=60)
-        if resp.status_code in (400, 404):
+        if resp.status_code in (400, 404, 429):
             continue
         resp.raise_for_status()
         data = resp.json()
