@@ -1,6 +1,9 @@
 name: Publish Approved Public Repo
 
 on:
+  schedule:
+    # Auto-publish 2 hours after daily_generate (08:30 UTC -> 10:30 UTC / 4:30 PM IST)
+    - cron: "30 10 * * *"
   workflow_dispatch:
     inputs:
       date:
