@@ -2,8 +2,8 @@ name: Daily SOC/NOC Tool Generator
 
 on:
   schedule:
-    # Runs daily at 09:00 UTC (14:30 IST)
-    - cron: "0 9 * * *"
+    # Runs daily at 08:30 UTC (14:00 IST / 2:00 PM Indian Time)
+    - cron: "30 8 * * *"
   workflow_dispatch:
     inputs:
       date:

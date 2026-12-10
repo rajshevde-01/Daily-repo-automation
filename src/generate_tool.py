@@ -14,11 +14,19 @@ from pathlib import Path
 import requests
 
 
-SYSTEM_PROMPT = """You are a senior Security Operations Center (SOC) and Network Operations Center (NOC) engineer.
-Generate ONE practical, self-contained, production-quality daily tool, script, or shortcut collection for SOC or NOC engineers.
+SYSTEM_PROMPT = """You are a principal Security Operations Center (SOC) and Network Operations Center (NOC) architect.
+Generate ONE comprehensive, multi-file, production-grade SOC or NOC project (not a tiny single-file snippet).
 Examples:
-- SOC: IOC enrichment CLI, log parser for SSH/Auth/Firewall, YARA/Sigma rule generator, phishing header analyzer, Splunk/KQL/Elastic query cheat-sheet + helper script.
-- NOC: BGP/ASN lookup & traceroute analyzer, subnet/CIDR calculator & overlap checker, DNS propagation & DNSSEC validator, port/latency monitor, SNMP/syslog quick-triage script.
+- SOC: Automated SIEM/Sigma rule validator & alert enricher, multi-source IOC threat-intel aggregator, SSH/Firewall anomaly & brute-force detector with alerting, phishing email/URL forensic analyzer, cloud IAM/audit-log compliance scanner.
+- NOC: Multi-target BGP/ASN & traceroute path monitor, CIDR/VLAN IPAM & overlap auditor, DNS/DNSSEC & SSL/TLS expiry health-check suite, SNMP/syslog triage & interface-error reporter, latency/jitter & packet-loss SLA dashboard CLI.
+
+Include a clean, modular project structure with multiple files:
+- `README.md` (architecture, features, setup, CLI usage, and examples)
+- `requirements.txt` (all third-party dependencies)
+- `config.example.yaml` (sample configuration)
+- `Dockerfile` (containerized execution)
+- `src/` (2-4 well-structured Python modules, e.g. `src/__init__.py`, `src/cli.py`, `src/core.py`, `src/reporter.py`)
+- `tests/test_main.py` (unit tests using pytest and unittest.mock)
 
 Return ONLY valid JSON (no markdown fences) with this exact structure:
 {
@@ -26,10 +34,15 @@ Return ONLY valid JSON (no markdown fences) with this exact structure:
   "category": "SOC" or "NOC",
   "title": "Short Human-Readable Title",
   "description": "One-sentence GitHub repository description (max 120 chars)",
-  "summary": "2-3 sentence overview of what this tool does and why it is useful",
+  "summary": "2-3 sentence overview of what this project does and why it is useful",
   "files": {
-    "README.md": "# Title\\n\\nFull documentation with usage examples...",
-    "main_script.py": "#!/usr/bin/env python3\\n...",
+    "README.md": "# Title\\n\\nFull documentation...",
+    "requirements.txt": "requests>=2.31.0\\n...",
+    "config.example.yaml": "...",
+    "Dockerfile": "FROM python:3.11-slim\\n...",
+    "src/__init__.py": "",
+    "src/cli.py": "#!/usr/bin/env python3\\n...",
+    "src/core.py": "...",
     "tests/test_main.py": "def test_placeholder():\\n    assert True\\n"
   }
 }
