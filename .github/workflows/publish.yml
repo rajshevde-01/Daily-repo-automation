@@ -35,7 +35,7 @@ jobs:
               p.parent.mkdir(parents=True, exist_ok=True)
               p.write_text(v)
           "
-          if [ -d /tmp/draft_test/tests ]; then pytest /tmp/draft_test/tests; fi
+          if [ -d /tmp/draft_test/tests ]; then PYTHONPATH=/tmp/draft_test pytest /tmp/draft_test/tests; fi
 
       - name: Create public GitHub repo and push files
         env:
