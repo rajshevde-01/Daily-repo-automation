@@ -28,5 +28,11 @@
     "repo_name": "bgp-asn-lookout-",
     "title": "BGP & ASN Intelligence Triage",
     "category": "NOC"
+  },
+  {
+    "date": "",
+    "repo_name": "cert-sentinel-triage-",
+    "title": "CertSentinel: TLS Chain & Cipher Auditor",
+    "category": "SOC"
   }
 ]
