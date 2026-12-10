@@ -22,5 +22,11 @@
     "repo_name": "log-surgeon-triage-",
     "title": "LogSurgeon: Rapid Web Log Forensic Triage",
     "category": "SOC"
+  },
+  {
+    "date": "",
+    "repo_name": "bgp-asn-lookout-",
+    "title": "BGP & ASN Intelligence Triage",
+    "category": "NOC"
   }
 ]
