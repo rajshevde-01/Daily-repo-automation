@@ -46,5 +46,11 @@
     "repo_name": "iam-blast-triage-",
     "title": "IAM Blast Radius Triage",
     "category": "SOC"
+  },
+  {
+    "date": "",
+    "repo_name": "lfa-log-sifter-",
+    "title": "LFA Log Sifter: Anomaly Detection via Rarity",
+    "category": "SOC"
   }
 ]
