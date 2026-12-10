@@ -42,6 +42,21 @@ def load_history(history_path: Path) -> list:
     return []
 
 
+def list_available_gemini_models(api_key: str) -> list[str]:
+    url = f"https://generativelanguage.googleapis.com/v1beta/models?key={api_key}"
+    resp = requests.get(url, timeout=30)
+    resp.raise_for_status()
+    models = resp.json().get("models", [])
+    supported = [
+        m["name"].removeprefix("models/")
+        for m in models
+        if "generateContent" in m.get("supportedGenerationMethods", [])
+    ]
+    # Prefer flash models first, then any other supported model
+    supported.sort(key=lambda name: (0 if "flash" in name else 1, name))
+    return supported
+
+
 def call_gemini(api_key: str, date_str: str, past_titles: list[str]) -> dict:
     avoid_text = (
         f" Avoid repeating these previous topics: {', '.join(past_titles[-30:])}."
@@ -66,19 +81,20 @@ def call_gemini(api_key: str, date_str: str, past_titles: list[str]) -> dict:
             "responseMimeType": "application/json",
         },
     }
-    for model in ("gemini-2.0-flash", "gemini-1.5-flash"):
+    candidates = list_available_gemini_models(api_key)
+    for model in candidates:
         url = (
             "https://generativelanguage.googleapis.com/v1beta/models/"
             f"{model}:generateContent?key={api_key}"
         )
         resp = requests.post(url, json=payload, timeout=60)
-        if resp.status_code == 404:
+        if resp.status_code in (400, 404):
             continue
         resp.raise_for_status()
         data = resp.json()
         text = data["candidates"][0]["content"]["parts"][0]["text"]
         return json.loads(text)
-    raise RuntimeError("No supported Gemini model found (tried gemini-2.0-flash, gemini-1.5-flash).")
+    raise RuntimeError(f"No working Gemini model found from: {candidates}")
 
 
 def call_openai(api_key: str, date_str: str, past_titles: list[str]) -> dict:
