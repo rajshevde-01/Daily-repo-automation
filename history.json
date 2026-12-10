@@ -10,5 +10,11 @@
     "repo_name": "auth-guard-triage-",
     "title": "AuthGuard Triage CLI",
     "category": "SOC"
+  },
+  {
+    "date": "",
+    "repo_name": "net-pulse-triage-",
+    "title": "NetPulse Triage Toolkit",
+    "category": "NOC"
   }
 ]
