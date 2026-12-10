@@ -14,6 +14,7 @@ from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from pathlib import Path
 from urllib.parse import urlencode
+import requests
 
 
 def sign_token(secret: str, date_str: str, repo_name: str, action: str) -> str:
@@ -110,8 +111,9 @@ def main() -> None:
     tool_data = json.loads(draft_path.read_text(encoding="utf-8"))
     repo_name = tool_data["repo_name"]
 
-    gmail_user = os.environ["GMAIL_USER"].strip()
-    gmail_app_password = os.environ["GMAIL_APP_PASSWORD"].replace(" ", "").strip()
+    resend_key = os.environ.get("RESEND_API_KEY", "").strip()
+    gmail_user = os.environ.get("GMAIL_USER", "").strip()
+    gmail_app_password = os.environ.get("GMAIL_APP_PASSWORD", "").replace(" ", "").strip()
     recipient = os.environ.get("APPROVAL_RECIPIENT", gmail_user).strip()
     webhook_url = os.environ["WEBHOOK_URL"].rstrip("/")
     approval_secret = os.environ["APPROVAL_SECRET"].strip()
@@ -126,8 +128,30 @@ def main() -> None:
         {"date": date_str, "repo": repo_name, "token": reject_token}
     )
 
+    subject = f"[Daily {tool_data.get('category', 'SOC/NOC')}] Approve GitHub Push: {tool_data.get('title', repo_name)}"
+    html_body = build_html_email(tool_data, approve_url, reject_url)
+
+    if resend_key:
+        resp = requests.post(
+            "https://api.resend.com/emails",
+            headers={
+                "Authorization": f"Bearer {resend_key}",
+                "Content-Type": "application/json",
+            },
+            json={
+                "from": "Daily SOC/NOC <onboarding@resend.dev>",
+                "to": [recipient],
+                "subject": subject,
+                "html": html_body,
+            },
+            timeout=30,
+        )
+        resp.raise_for_status()
+        print(f"Approval email sent via Resend to {recipient} for {repo_name}")
+        return
+
     msg = MIMEMultipart("alternative")
-    msg["Subject"] = f"[Daily {tool_data.get('category', 'SOC/NOC')}] Approve GitHub Push: {tool_data.get('title', repo_name)}"
+    msg["Subject"] = subject
     msg["From"] = gmail_user
     msg["To"] = recipient
 
@@ -138,7 +162,6 @@ def main() -> None:
         f"Approve & Push Publicly: {approve_url}\n"
         f"Skip Today: {reject_url}\n"
     )
-    html_body = build_html_email(tool_data, approve_url, reject_url)
 
     msg.attach(MIMEText(plain_text, "plain"))
     msg.attach(MIMEText(html_body, "html"))
