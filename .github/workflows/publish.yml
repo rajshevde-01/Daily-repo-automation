@@ -5,7 +5,7 @@ on:
     inputs:
       date:
         description: "Draft date to publish (YYYY-MM-DD)"
-        required: true
+        required: false
 
 jobs:
   publish:
