@@ -16,5 +16,11 @@
     "repo_name": "net-pulse-triage-",
     "title": "NetPulse Triage Toolkit",
     "category": "NOC"
+  },
+  {
+    "date": "",
+    "repo_name": "log-surgeon-triage-",
+    "title": "LogSurgeon: Rapid Web Log Forensic Triage",
+    "category": "SOC"
   }
 ]
