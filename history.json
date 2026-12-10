@@ -40,5 +40,11 @@
     "repo_name": "sysproc-net-mapper-",
     "title": "SysProc NetMapper",
     "category": "SOC"
+  },
+  {
+    "date": "",
+    "repo_name": "iam-blast-triage-",
+    "title": "IAM Blast Radius Triage",
+    "category": "SOC"
   }
 ]
