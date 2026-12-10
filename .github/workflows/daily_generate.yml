@@ -1,0 +1,54 @@
+name: Daily SOC/NOC Tool Generator
+
+on:
+  schedule:
+    # Runs daily at 09:00 UTC (14:30 IST)
+    - cron: "0 9 * * *"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Optional target date (YYYY-MM-DD)"
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  generate-and-email:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout control repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Generate daily SOC/NOC tool
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          TARGET_DATE: ${{ github.event.inputs.date }}
+        run: python src/generate_tool.py
+
+      - name: Commit draft to repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add drafts/ history.json
+          git diff --cached --quiet || git commit -m "chore: add daily draft $(date -u +%Y-%m-%d)"
+          git push
+
+      - name: Send approval email
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          APPROVAL_RECIPIENT: ${{ secrets.APPROVAL_RECIPIENT }}
+          WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
+          APPROVAL_SECRET: ${{ secrets.APPROVAL_SECRET }}
+          TARGET_DATE: ${{ github.event.inputs.date }}
+        run: python src/send_approval_email.py

@@ -1,0 +1,47 @@
+name: Publish Approved Public Repo
+
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Draft date to publish (YYYY-MM-DD)"
+        required: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout control repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt pytest
+
+      - name: Run smoke tests on generated draft
+        env:
+          TARGET_DATE: ${{ github.event.inputs.date }}
+        run: |
+          python -c "
+          import json, os, pathlib
+          d = json.loads(pathlib.Path(f'drafts/{os.environ[\"TARGET_DATE\"]}.json').read_text())
+          tmp = pathlib.Path('/tmp/draft_test')
+          for k, v in d.get('files', {}).items():
+              p = tmp / k.lstrip('/')
+              p.parent.mkdir(parents=True, exist_ok=True)
+              p.write_text(v)
+          "
+          if [ -d /tmp/draft_test/tests ]; then pytest /tmp/draft_test/tests; fi
+
+      - name: Create public GitHub repo and push files
+        env:
+          GH_PAT: ${{ secrets.GH_PAT }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          APPROVAL_RECIPIENT: ${{ secrets.APPROVAL_RECIPIENT }}
+          TARGET_DATE: ${{ github.event.inputs.date }}
+        run: python src/publish_repo.py

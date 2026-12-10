@@ -1,0 +1,126 @@
+"""
+Publishes the approved daily SOC/NOC tool as a new public GitHub repository.
+"""
+
+import base64
+import json
+import os
+import smtplib
+from datetime import datetime, timezone
+from email.mime.text import MIMEText
+from pathlib import Path
+import requests
+
+
+def github_headers(token: str) -> dict:
+    return {
+        "Authorization": f"Bearer {token}",
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+    }
+
+
+def get_authenticated_user(token: str) -> str:
+    resp = requests.get(
+        "https://api.github.com/user",
+        headers=github_headers(token),
+        timeout=30,
+    )
+    resp.raise_for_status()
+    return resp.json()["login"]
+
+
+def create_public_repo(token: str, repo_name: str, description: str) -> dict:
+    payload = {
+        "name": repo_name,
+        "description": description[:120],
+        "private": False,
+        "auto_init": False,
+    }
+    resp = requests.post(
+        "https://api.github.com/user/repos",
+        headers=github_headers(token),
+        json=payload,
+        timeout=30,
+    )
+    if resp.status_code == 422:
+        # Repository may already exist
+        owner = get_authenticated_user(token)
+        existing = requests.get(
+            f"https://api.github.com/repos/{owner}/{repo_name}",
+            headers=github_headers(token),
+            timeout=30,
+        )
+        existing.raise_for_status()
+        return existing.json()
+    resp.raise_for_status()
+    return resp.json()
+
+
+def upload_file(
+    token: str, owner: str, repo_name: str, file_path: str, content: str
+) -> None:
+    url = f"https://api.github.com/repos/{owner}/{repo_name}/contents/{file_path}"
+    encoded = base64.b64encode(content.encode("utf-8")).decode("ascii")
+    payload = {
+        "message": f"Add {file_path}",
+        "content": encoded,
+        "branch": "main",
+    }
+    resp = requests.put(
+        url, headers=github_headers(token), json=payload, timeout=30
+    )
+    resp.raise_for_status()
+
+
+def main() -> None:
+    date_str = os.environ.get(
+        "TARGET_DATE", datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    )
+    draft_path = Path("drafts") / f"{date_str}.json"
+    if not draft_path.exists():
+        raise FileNotFoundError(f"Draft not found: {draft_path}")
+
+    tool_data = json.loads(draft_path.read_text(encoding="utf-8"))
+    repo_name = tool_data["repo_name"]
+    description = tool_data.get("description", "Daily SOC/NOC Tool")
+    files = tool_data.get("files", {})
+
+    gh_token = os.environ["GH_PAT"].strip()
+    repo_info = create_public_repo(gh_token, repo_name, description)
+    owner = repo_info["owner"]["login"]
+
+    for file_path, content in files.items():
+        clean_path = file_path.lstrip("/")
+        upload_file(gh_token, owner, repo_name, clean_path, content)
+        print(f"Uploaded {clean_path} -> {owner}/{repo_name}")
+
+    print(f"Live public repository: {repo_info['html_url']}")
+    send_confirmation_email(repo_name, repo_info["html_url"])
+
+
+def send_confirmation_email(repo_name: str, repo_url: str) -> None:
+    gmail_user = os.environ.get("GMAIL_USER", "").strip()
+    gmail_app_password = os.environ.get("GMAIL_APP_PASSWORD", "").strip()
+    recipient = os.environ.get("APPROVAL_RECIPIENT", gmail_user).strip()
+    if not (gmail_user and gmail_app_password and recipient):
+        return
+
+    msg = MIMEText(
+        f"Your daily SOC/NOC repository is now live and public!\n\n"
+        f"Repository: {repo_name}\n"
+        f"URL: {repo_url}\n"
+    )
+    msg["Subject"] = f"[Published] {repo_name} is live on GitHub"
+    msg["From"] = gmail_user
+    msg["To"] = recipient
+
+    with smtplib.SMTP("smtp.gmail.com", 587) as server:
+        server.starttls()
+        server.login(gmail_user, gmail_app_password)
+        server.sendmail(gmail_user, [recipient], msg.as_string())
+    print(f"Confirmation email sent to {recipient}")
+
+
+if __name__ == "__main__":
+    main()

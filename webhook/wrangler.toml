@@ -1,0 +1,16 @@
+name = "daily-soc-noc-approval"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+GH_OWNER = "rajshevde-01"
+GH_CONTROL_REPO = "Daily-repo-automation"
+
+# Optional: One-time-use token store (run: wrangler kv namespace create USED_TOKENS)
+# [[kv_namespaces]]
+# binding = "USED_TOKENS"
+# id = "YOUR_KV_NAMESPACE_ID"
+
+# Set secrets via:
+# wrangler secret put APPROVAL_SECRET
+# wrangler secret put GH_PAT
