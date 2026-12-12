@@ -58,5 +58,11 @@
     "repo_name": "beacon-hunter-",
     "title": "BeaconHunter: C2 Heartbeat & Periodic Traffic Analyzer",
     "category": "SOC"
+  },
+  {
+    "date": "",
+    "repo_name": "vpc-flow-guardian-",
+    "title": "VPC Flow Guardian",
+    "category": "SOC"
   }
 ]
