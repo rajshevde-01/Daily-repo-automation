@@ -64,5 +64,11 @@
     "repo_name": "vpc-flow-guardian-",
     "title": "VPC Flow Guardian",
     "category": "SOC"
+  },
+  {
+    "date": "",
+    "repo_name": "sigma-sentinel-dac-",
+    "title": "Sigma Sentinel: Detection-as-Code Pipeline",
+    "category": "SOC"
   }
 ]
