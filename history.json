@@ -70,5 +70,11 @@
     "repo_name": "sigma-sentinel-dac-",
     "title": "Sigma Sentinel: Detection-as-Code Pipeline",
     "category": "SOC"
+  },
+  {
+    "date": "",
+    "repo_name": "switch-sentry-",
+    "title": "Switch-Sentry: SNMP Interface Health & Flap Monitor",
+    "category": "NOC"
   }
 ]
