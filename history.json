@@ -76,5 +76,11 @@
     "repo_name": "switch-sentry-",
     "title": "Switch-Sentry: SNMP Interface Health & Flap Monitor",
     "category": "NOC"
+  },
+  {
+    "date": "",
+    "repo_name": "shadow-api-hunter-",
+    "title": "Shadow API & PII Leakage Detector",
+    "category": "SOC"
   }
 ]
