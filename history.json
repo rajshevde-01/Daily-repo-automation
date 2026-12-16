@@ -82,5 +82,11 @@
     "repo_name": "shadow-api-hunter-",
     "title": "Shadow API & PII Leakage Detector",
     "category": "SOC"
+  },
+  {
+    "date": "",
+    "repo_name": "kubeguard-audit-triage-",
+    "title": "KubeGuard: K8s Audit Log Forensic Triage",
+    "category": "SOC"
   }
 ]
