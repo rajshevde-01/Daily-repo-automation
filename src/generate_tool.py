@@ -103,7 +103,7 @@ def call_gemini(api_key: str, date_str: str, past_titles: list[str]) -> dict:
             f"{model}:generateContent?key={api_key}"
         )
         resp = requests.post(url, json=payload, timeout=60)
-        if resp.status_code in (400, 404, 429):
+        if resp.status_code in (400, 404, 429, 500, 502, 503, 504):
             continue
         resp.raise_for_status()
         data = resp.json()
