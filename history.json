@@ -88,5 +88,11 @@
     "repo_name": "kubeguard-audit-triage-",
     "title": "KubeGuard: K8s Audit Log Forensic Triage",
     "category": "SOC"
+  },
+  {
+    "date": "",
+    "repo_name": "sentinel-flow-hunter-",
+    "title": "Sentinel-Flow: Metadata Threat Hunting & Intel Correlator",
+    "category": "SOC"
   }
 ]
