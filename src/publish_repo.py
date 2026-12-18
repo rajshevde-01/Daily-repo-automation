@@ -57,6 +57,22 @@ def create_public_repo(token: str, repo_name: str, description: str) -> dict:
     return resp.json()
 
 
+def set_repo_topics(token: str, owner: str, repo_name: str, category: str) -> None:
+    url = f"https://api.github.com/repos/{owner}/{repo_name}/topics"
+    topics = ["soc", "noc", "cybersecurity", "networking", "python", "automation"]
+    cat = category.lower().strip()
+    if cat and cat not in topics:
+        topics.append(cat)
+    resp = requests.put(
+        url,
+        headers=github_headers(token),
+        json={"names": topics},
+        timeout=30,
+    )
+    if resp.ok:
+        print(f"Set topics on {owner}/{repo_name}: {', '.join(topics)}")
+
+
 def upload_file(
     token: str, owner: str, repo_name: str, file_path: str, content: str
 ) -> None:
@@ -109,6 +125,7 @@ def main() -> None:
         upload_file(gh_token, owner, repo_name, clean_path, content)
         print(f"Uploaded {clean_path} -> {owner}/{repo_name}")
 
+    set_repo_topics(gh_token, owner, repo_name, tool_data.get("category", ""))
     print(f"Live public repository: {repo_info['html_url']}")
     send_confirmation_email(repo_name, repo_info["html_url"])
 
