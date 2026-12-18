@@ -49,6 +49,22 @@ Return ONLY valid JSON (no markdown fences) with this exact structure:
 """
 
 
+def fetch_latest_cisa_kev(limit: int = 3) -> str:
+    try:
+        url = "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+        resp = requests.get(url, timeout=15)
+        resp.raise_for_status()
+        vulns = resp.json().get("vulnerabilities", [])
+        recent = vulns[-limit:] if vulns else []
+        lines = [
+            f"- {v.get('cveID')}: {v.get('vendorProject')} {v.get('product')} ({v.get('vulnerabilityName')})"
+            for v in reversed(recent)
+        ]
+        return "\n".join(lines)
+    except Exception:
+        return ""
+
+
 def load_history(history_path: Path) -> list:
     if history_path.exists():
         return json.loads(history_path.read_text(encoding="utf-8"))
@@ -72,10 +88,15 @@ def list_available_gemini_models(api_key: str) -> list[str]:
     return supported
 
 
-def call_gemini(api_key: str, date_str: str, past_titles: list[str]) -> dict:
+def call_gemini(api_key: str, date_str: str, past_titles: list[str], kev_context: str = "") -> dict:
     avoid_text = (
         f" Avoid repeating these previous topics: {', '.join(past_titles[-30:])}."
         if past_titles
+        else ""
+    )
+    kev_text = (
+        f"\n\nRecent CISA KEV threats (if generating a SOC tool, you may target one of these):\n{kev_context}"
+        if kev_context
         else ""
     )
     payload = {
@@ -85,7 +106,7 @@ def call_gemini(api_key: str, date_str: str, past_titles: list[str]) -> dict:
                     {
                         "text": (
                             f"{SYSTEM_PROMPT}\n\n"
-                            f"Date: {date_str}. Generate a fresh, unique tool or shortcut.{avoid_text}"
+                            f"Date: {date_str}. Generate a fresh, unique tool or shortcut.{avoid_text}{kev_text}"
                         )
                     }
                 ]
@@ -158,9 +179,10 @@ def main() -> None:
     history_path = Path("history.json")
     history = load_history(history_path)
     past_titles = [item.get("title", "") for item in history if item.get("title")]
+    kev_context = fetch_latest_cisa_kev()
 
     if gemini_key:
-        tool_data = call_gemini(gemini_key, date_str, past_titles)
+        tool_data = call_gemini(gemini_key, date_str, past_titles, kev_context)
     elif openai_key:
         tool_data = call_openai(openai_key, date_str, past_titles)
     else:
