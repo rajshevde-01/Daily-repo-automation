@@ -86,6 +86,8 @@ def upload_file(
     resp = requests.put(
         url, headers=github_headers(token), json=payload, timeout=30
     )
+    if resp.status_code == 422:
+        return
     resp.raise_for_status()
 
 
