@@ -94,5 +94,11 @@
     "repo_name": "sentinel-flow-hunter-",
     "title": "Sentinel-Flow: Metadata Threat Hunting & Intel Correlator",
     "category": "SOC"
+  },
+  {
+    "date": "",
+    "repo_name": "dnssentry-exfil-detector-",
+    "title": "DnsSentry: DNS Tunneling & Exfiltration Detector",
+    "category": "SOC"
   }
 ]
