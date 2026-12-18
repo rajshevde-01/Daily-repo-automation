@@ -100,5 +100,11 @@
     "repo_name": "dnssentry-exfil-detector-",
     "title": "DnsSentry: DNS Tunneling & Exfiltration Detector",
     "category": "SOC"
+  },
+  {
+    "date": "",
+    "repo_name": "kev-artifact-scanner-",
+    "title": "KEV Artifact Scanner (KAS)",
+    "category": "SOC"
   }
 ]
