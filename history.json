@@ -106,5 +106,11 @@
     "repo_name": "kev-artifact-scanner-",
     "title": "KEV Artifact Scanner (KAS)",
     "category": "SOC"
+  },
+  {
+    "date": "",
+    "repo_name": "appliance-forensic-sifter-",
+    "title": "Appliance Forensic Sifter (AFS)",
+    "category": "SOC"
   }
 ]
