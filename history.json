@@ -112,5 +112,11 @@
     "repo_name": "appliance-forensic-sifter-",
     "title": "Appliance Forensic Sifter (AFS)",
     "category": "SOC"
+  },
+  {
+    "date": "",
+    "repo_name": "vuln-surface-correlator-",
+    "title": "Vulnerability Surface Correlator (VSC)",
+    "category": "SOC"
   }
 ]
