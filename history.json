@@ -118,5 +118,11 @@
     "repo_name": "vuln-surface-correlator-",
     "title": "Vulnerability Surface Correlator (VSC)",
     "category": "SOC"
+  },
+  {
+    "date": "",
+    "repo_name": "appliance-kev-sentry-",
+    "title": "Appliance KEV Sentry",
+    "category": "SOC"
   }
 ]
