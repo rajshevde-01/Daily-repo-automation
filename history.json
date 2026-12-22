@@ -124,5 +124,11 @@
     "repo_name": "appliance-kev-sentry-",
     "title": "Appliance KEV Sentry",
     "category": "SOC"
+  },
+  {
+    "date": "",
+    "repo_name": "appliance-integrity-auditor-",
+    "title": "Appliance Integrity & Artifact Auditor (AIAA)",
+    "category": "SOC"
   }
 ]
