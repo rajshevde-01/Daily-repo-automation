@@ -130,5 +130,11 @@
     "repo_name": "appliance-integrity-auditor-",
     "title": "Appliance Integrity & Artifact Auditor (AIAA)",
     "category": "SOC"
+  },
+  {
+    "date": "",
+    "repo_name": "appliance-exploit-patch-intel-",
+    "title": "AEPI: Appliance Exploit & Patch Intelligence",
+    "category": "SOC"
   }
 ]
