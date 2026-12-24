@@ -136,5 +136,11 @@
     "repo_name": "appliance-exploit-patch-intel-",
     "title": "AEPI: Appliance Exploit & Patch Intelligence",
     "category": "SOC"
+  },
+  {
+    "date": "",
+    "repo_name": "appliance-artifact-correlator-",
+    "title": "Appliance Artifact & Log Correlator",
+    "category": "SOC"
   }
 ]
