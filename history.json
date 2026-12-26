@@ -148,5 +148,11 @@
     "repo_name": "vanguard-perimeter-auditor-",
     "title": "Vanguard Perimeter Auditor (VPA)",
     "category": "SOC"
+  },
+  {
+    "date": "",
+    "repo_name": "appliance-credential-integrity-guardian-",
+    "title": "CAIG: Appliance Credential & Artifact Integrity Guardian",
+    "category": "SOC"
   }
 ]
