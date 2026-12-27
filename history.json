@@ -154,5 +154,11 @@
     "repo_name": "appliance-credential-integrity-guardian-",
     "title": "CAIG: Appliance Credential & Artifact Integrity Guardian",
     "category": "SOC"
+  },
+  {
+    "date": "",
+    "repo_name": "avcs-appliance-sentry-",
+    "title": "AVCS: Appliance Vulnerability & Credential Sentry",
+    "category": "SOC"
   }
 ]
