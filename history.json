@@ -160,5 +160,11 @@
     "repo_name": "avcs-appliance-sentry-",
     "title": "AVCS: Appliance Vulnerability & Credential Sentry",
     "category": "SOC"
+  },
+  {
+    "date": "",
+    "repo_name": "appliance-sentinel-core-",
+    "title": "Appliance Sentinel: KEV Exploit & Credential Auditor",
+    "category": "SOC"
   }
 ]
