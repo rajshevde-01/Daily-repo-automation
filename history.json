@@ -172,5 +172,11 @@
     "repo_name": "vanguard-appliance-threat-hunter-",
     "title": "Vanguard: Appliance Post-Exploit & Credential Hunter",
     "category": "SOC"
+  },
+  {
+    "date": "",
+    "repo_name": "artifact-shell-hunter-",
+    "title": "Artifact & Shell Hunter (ASH)",
+    "category": "SOC"
   }
 ]
