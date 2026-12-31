@@ -178,5 +178,11 @@
     "repo_name": "artifact-shell-hunter-",
     "title": "Artifact & Shell Hunter (ASH)",
     "category": "SOC"
+  },
+  {
+    "date": "",
+    "repo_name": "edge-vanguard-sentry-",
+    "title": "Edge Vanguard Sentry",
+    "category": "SOC"
   }
 ]
