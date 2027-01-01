@@ -184,5 +184,11 @@
     "repo_name": "edge-vanguard-sentry-",
     "title": "Edge Vanguard Sentry",
     "category": "SOC"
+  },
+  {
+    "date": "",
+    "repo_name": "edge-artifact-credential-hunter-",
+    "title": "EACH: Edge Artifact & Credential Hunter",
+    "category": "SOC"
   }
 ]
